@@ -14,7 +14,7 @@ $elementSpecificFields = ['layout', 'aspect_ratio', 'lightbox'];
 return [
     'label' => 'Galerie',
     'description' => 'Medien-Galerie mit Grid/Masonry Layout',
-    'version' => '1.13.0',
+    'version' => '1.14.0',
     'icon' => 'fa-th',
     'category' => 'media',
     
@@ -70,10 +70,17 @@ return [
                 'notice' => 'Wenn in der Item-Liste keine Bildunterschrift eingegeben wurde, wird der Titel aus dem Medienpool verwendet.'
             ],
             
+        ],
+
+        // Quelle (einzeln oder Sammlung) und Sortierung
+        $config::getMediaSourceFields(),
+
+        [
             // Items Repeater
             'items' => [
                 'type' => 'repeater',
                 'label' => 'Galerie-Items',
+                'visible_if' => in_array('source', $config::getMediaSourceFieldNames(), true) ? ['source' => 'items'] : [],
                 'add_label' => 'Medium hinzufügen',
                 'view' => 'grid',
                 'grid_columns' => 4,

@@ -51,6 +51,9 @@ $sectionLight = !empty($elementData['section_light']);
 $enableSection = !array_key_exists('enable_section', $elementData) || !empty($elementData['enable_section']);
 $enableContainer = !array_key_exists('enable_container', $elementData) || !empty($elementData['enable_container']);
 
+// Sammlung aus MediaPlace und Sortierung
+$items = \KLXM\Elements\Config::resolveMediaItems($elementData, $items, 'media');
+
 if (empty($items)) {
     return;
 }
@@ -170,8 +173,12 @@ $lightboxId = 'gallery-' . uniqid();
             // Bildunterschrift Priorität: Manuell -> Medienpool (wenn Fallback check) -> Leer
             $displayCaption = $caption ?: ($mediaCaptionFallback ? $mediaPoolTitle : '');
             
-            // Alt-Text Priorität: Manuell -> Medienpool Alt -> Medienpool Titel -> Filename
-            $finalAlt = $altTextManual ?: ($mediaPoolAlt ?: $media);
+            // Alt-Text: dekorativ -> leer, sonst manuell -> med_alt -> Titel -> Beschreibung.
+            // Ein Link braucht immer einen Namen.
+            $finalAlt = \FriendsOfREDAXO\Builder\MediaAltResolver::resolve($media, $altTextManual, (string) $mediaPoolAlt);
+            if ('' === $finalAlt && ($lightbox || $linkUrl)) {
+                $finalAlt = $linkUrl ? ($displayCaption ?: $mediaPoolTitle ?: $media) : ($mediaPoolTitle ?: 'Bild vergrößern');
+            }
 
             // Media-Typ bestimmen
             $isImage = \FriendsOfREDAXO\Builder\Helper::isImage($media);

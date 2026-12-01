@@ -41,7 +41,10 @@ if (is_array($rawItems)) {
     }
 }
 
-if (!is_array($items) || $items === []) {
+// Sammlung aus MediaPlace und Sortierung
+$items = \KLXM\Elements\Config::resolveMediaItems($elementData, is_array($items) ? array_values($items) : [], 'image', ['image']);
+
+if ($items === []) {
     return;
 }
 

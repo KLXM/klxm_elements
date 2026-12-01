@@ -9,13 +9,13 @@ return [
     'label' => 'Galerie',
     'icon' => 'fa fa-th',
     'description' => 'Einfache Bildergalerie mit Grid oder Masonry.',
-    'version' => '1.13.0',
+    'version' => '1.14.0',
     'category' => 'standards',
     'field_groups' => [
         'content_tab' => [
             'label' => 'Inhalt',
             'icon' => 'fa-image',
-            'fields' => ['headline', 'layout', 'items'],
+            'fields' => [...['headline', 'layout'], ...$config::getMediaSourceFieldNames(), 'items'],
         ],
         'layout_tab' => [
             'label' => 'Layout',
@@ -42,9 +42,11 @@ return [
             ],
             'default' => 'grid',
         ],
+        ...$config::getMediaSourceFields(),
         'items' => [
             'type' => 'repeater',
             'label' => 'Bilder',
+            'visible_if' => in_array('source', $config::getMediaSourceFieldNames(), true) ? ['source' => 'items'] : [],
             'min' => 1,
             'add_label' => 'Bild hinzufuegen',
             'fields' => [

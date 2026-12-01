@@ -134,6 +134,102 @@ class Config
         return self::$backgroundColors;
     }
     
+    /** Sammlungen und Sortierung kommen aus MediaPlace (ab 3.4.0) */
+    public static function hasMediaCollections(): bool
+    {
+        return \rex_addon::get('mediaplace')->isAvailable() && class_exists(\FriendsOfRedaxo\Mediaplace\MediaCollection::class);
+    }
+
+    /**
+     * Felder einer Galerie: Quelle (einzeln oder Sammlung) und Sortierung. Ohne MediaPlace leer.
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    public static function getMediaSourceFields(): array
+    {
+        if (!self::hasMediaCollections()) {
+            return [];
+        }
+        $fields = [];
+        if (\FriendsOfRedaxo\Mediaplace\MediaCollection::isAvailable()) {
+            $fields['source'] = [
+                'type' => 'choice',
+                'label' => 'Bilder',
+                'choices' => ['items' => 'einzeln auswählen', 'collection' => 'Sammlung aus MediaPlace'],
+                'default' => 'items',
+                'col' => 6,
+            ];
+        }
+        $fields['sort'] = [
+            'type' => 'choice',
+            'label' => 'Sortierung',
+            'choices' => \FriendsOfRedaxo\Mediaplace\MediaCollection::sortChoices('wie ausgewählt (Sammlung: nach Titel)'),
+            'default' => '',
+            'col' => 6,
+        ];
+        if (isset($fields['source'])) {
+            $fields['collection'] = [
+                'type' => 'choice',
+                'label' => 'Sammlung',
+                'choices' => \FriendsOfRedaxo\Mediaplace\MediaCollection::choices(),
+                'default' => '',
+                'notice' => 'Alle Bilder und Videos der Sammlung. Kommt in MediaPlace etwas dazu oder weg, ändert sich die Galerie sofort mit. ALT-Texte und Titel stammen aus MediaPlace.',
+                'visible_if' => ['source' => 'collection'],
+            ];
+        }
+
+        return $fields;
+    }
+
+    /** @return list<string> */
+    public static function getMediaSourceFieldNames(): array
+    {
+        return array_keys(self::getMediaSourceFields());
+    }
+
+    /**
+     * Einträge einer Galerie aus der Sammlung holen bzw. sortieren.
+     *
+     * @param list<mixed> $items
+     * @return list<mixed>
+     */
+    public static function resolveMediaItems(array $elementData, array $items, string $mediaField, array $types = ['image', 'video']): array
+    {
+        $sort = (string) ($elementData['sort'] ?? '');
+        $fromCollection = 'collection' === ($elementData['source'] ?? '');
+        if (!self::hasMediaCollections()) {
+            return $fromCollection ? [] : $items;
+        }
+        if ($fromCollection) {
+            return array_map(
+                static fn (string $file): array => [$mediaField => $file],
+                \FriendsOfRedaxo\Mediaplace\MediaCollection::files((int) ($elementData['collection'] ?? 0), $sort, $types),
+            );
+        }
+        if ('' === $sort) {
+            return $items;
+        }
+
+        // Jede Datei kann mehrfach vorkommen: Einträge je Datei in ihrer Reihenfolge behalten
+        $byFile = [];
+        $rest = [];
+        foreach ($items as $item) {
+            $file = is_array($item) ? ($item[$mediaField] ?? '') : '';
+            $file = is_array($file) ? ($file['value'] ?? reset($file)) : $file;
+            if (is_string($file) && '' !== $file) {
+                $byFile[$file][] = $item;
+            } else {
+                $rest[] = $item;
+            }
+        }
+        $sorted = [];
+        foreach (\FriendsOfRedaxo\Mediaplace\MediaCollection::sort(array_map('strval', array_keys($byFile)), $sort) as $file) {
+            array_push($sorted, ...$byFile[$file]);
+        }
+
+        return array_merge($sorted, $rest);
+    }
+
     /**
      * Liefert die Padding-Optionen
      */
