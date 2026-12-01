@@ -133,7 +133,7 @@ static $css = false;
 @media print{.cb-program__more:not([open])>*:not(summary){display:block}}
 </style>
 <?php endif ?>
-<div class="cb-program cb-program--<?= rex_escape($style) ?><?= $anyTime ? '' : ' cb-program--notime' ?>"<?= 'program_cards' === $style ? ' style="--cols:' . max(1, min(3, (int) $this->getVar('cols', 2, false))) . '"' : '' ?>>
+<div class="cb-program cb-program--<?= rex_escape($style) ?><?= $anyTime ? '' : ' cb-program--notime' ?><?= rex_escape((string) $this->getVar('margin', '', false)) ?>"<?= 'program_cards' === $style ? ' style="--cols:' . max(1, min(3, (int) $this->getVar('cols', 2, false))) . '"' : '' ?>>
 <?php if ('' !== $heading): ?><<?= $tag ?> class="uk-margin-small-bottom"><?= rex_escape($heading) ?></<?= $tag ?>><?php endif ?>
 <?php if ('' !== $intro): ?><p><?= nl2br(rex_escape($intro)) ?></p><?php endif ?>
 <?php if ('program_table' === $style): ?>

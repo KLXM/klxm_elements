@@ -27,13 +27,14 @@ $sectionLight = !empty($elementData['section_light']);
 $enableSection = !isset($elementData['enable_section']) || !empty($elementData['enable_section']);
 $enableContainer = !isset($elementData['enable_container']) || !empty($elementData['enable_container']);
 
+$marginTop = in_array($elementData['margin_top'] ?? '', ['uk-margin-top', 'uk-margin-medium-top', 'uk-margin-large-top'], true) ? ' ' . $elementData['margin_top'] : '';
 // Programm-Darstellungen und Einträge aus einer Tabelle
 $isProgram = in_array($style, \KLXM\Elements\Program::STYLES, true);
 $fromTable = 'table' === ($elementData['source'] ?? 'items');
 $programItems = $fromTable ? \KLXM\Elements\Program::fromTable((string) ($elementData['table'] ?? '')) : \KLXM\Elements\Program::items(is_array($items) ? $items : []);
 if ($isProgram) {
     $fragment = new rex_fragment();
-    foreach (['items' => $programItems, 'style' => $style, 'heading' => $heading, 'tag' => $tag, 'intro' => $intro, 'cols' => (int) ($elementData['program_cols'] ?? 2), 'toggle' => !empty($elementData['program_toggle']),
+    foreach (['items' => $programItems, 'style' => $style, 'heading' => $heading, 'tag' => $tag, 'intro' => $intro, 'cols' => (int) ($elementData['program_cols'] ?? 2), 'toggle' => !empty($elementData['program_toggle']), 'margin' => $marginTop,
         'wrapper' => ['enable_section' => !isset($elementData['enable_section']) || !empty($elementData['enable_section']), 'enable_container' => !isset($elementData['enable_container']) || !empty($elementData['enable_container']), 'section_bg' => $sectionBg, 'section_bg_image' => $sectionBgImg, 'section_padding' => $sectionPad, 'container_width' => $container, 'section_light' => $sectionLight]] as $key => $value) {
         $fragment->setVar($key, $value, false);
     }
@@ -148,7 +149,7 @@ if ('h2' === $tag) {
         </div>
     <?php endif; ?>
 
-    <div class="cb-timeline cb-timeline--<?= rex_escape($style) ?>" role="list">
+    <div class="cb-timeline cb-timeline--<?= rex_escape($style) ?><?= $marginTop ?>" role="list">
 
         <?php foreach ($validItems as $i => $item):
             $date      = $item['date'] ?? '';

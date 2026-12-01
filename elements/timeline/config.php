@@ -22,7 +22,7 @@ return [
         'design_tab' => [
             'label' => 'Design',
             'icon' => 'fa-sliders',
-            'fields' => ['style', 'program_cols', 'program_toggle', 'icon_default', 'icon_color', 'line_color'],
+            'fields' => ['style', 'margin_top', 'program_cols', 'program_toggle', 'icon_default', 'icon_color', 'line_color'],
         ],
         'section_tab' => [
             'label' => 'Sektion',
@@ -159,6 +159,12 @@ return [
                     'program_table' => 'Programm: kompakte Tabelle',
                 ],
                 'default' => 'default',
+            ],
+            'margin_top' => [
+                'type' => 'choice',
+                'label' => 'Abstand davor',
+                'choices' => ['' => 'ohne', 'uk-margin-top' => 'normal', 'uk-margin-medium-top' => 'mittel', 'uk-margin-large-top' => 'groß'],
+                'default' => '',
             ],
             'program_cols' => [
                 'type' => 'choice',
