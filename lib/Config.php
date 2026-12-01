@@ -66,6 +66,19 @@ class Config
     }
     
     /**
+     * Zusätzliche Optionen des Projekts, derselbe Extension Point wie im Builder.
+     *
+     * @param array<string, mixed> $options
+     * @return array<string, mixed>
+     */
+    private static function projectOptions(string $type, array $options): array
+    {
+        $result = \rex_extension::registerPoint(new \rex_extension_point('BUILDER_FRAMEWORK_OPTIONS', $options, ['framework' => 'uikit', 'option_type' => $type]));
+
+        return is_array($result) ? $result : $options;
+    }
+
+    /**
      * Liefert die Hintergrund-Optionen (für choice)
      */
     public static function getBackgroundChoices(): array
@@ -88,6 +101,7 @@ class Config
                     }
                 }
             }
+            self::$backgroundOptions = self::projectOptions('backgrounds', self::$backgroundOptions);
         }
         return self::$backgroundOptions;
     }
@@ -115,6 +129,7 @@ class Config
                     }
                 }
             }
+            self::$backgroundColors = self::projectOptions('background_colors', self::$backgroundColors);
         }
         return self::$backgroundColors;
     }
