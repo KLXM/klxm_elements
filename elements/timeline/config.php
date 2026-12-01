@@ -39,7 +39,7 @@ return [
             ],
             'tag' => [
                 'type' => 'choice',
-                'label' => 'HTML-Tag',
+                'label' => 'Ebene der Überschrift',
                 'choices' => [
                     'h2' => 'H2',
                     'h3' => 'H3',
@@ -71,31 +71,31 @@ return [
             'items' => [
                 'visible_if' => ['source' => 'items'],
                 'type' => 'repeater',
-                'label' => 'Timeline-Einträge',
+                'label' => 'Einträge',
                 'add_label' => 'Eintrag hinzufügen',
                 'view' => 'list',
                 'fields' => [
                     'date' => [
                         'type' => 'text',
-                        'label' => 'Datum / Zeitraum / Uhrzeit',
-                        'notice' => 'z.B. "2024", "März 2024", "09:30"',
-                        'col' => 4,
+                        'label' => 'Uhrzeit / Datum',
+                        'notice' => 'z. B. 09:30 oder März 2024',
+                        'col' => 3,
                     ],
                     'end' => [
                         'type' => 'text',
-                        'label' => 'bis (Programm)',
-                        'notice' => 'z. B. "10:15"',
-                        'col' => 2,
+                        'label' => 'bis',
+                        'notice' => 'optional',
+                        'col' => 3,
                     ],
                     'title' => [
                         'type' => 'text',
-                        'label' => 'Titel / Meilenstein',
+                        'label' => 'Titel',
                         'required' => true,
                         'col' => 6,
                     ],
                     'kind' => [
                         'type' => 'choice',
-                        'label' => 'Art (Programm)',
+                        'label' => 'Art',
                         'choices' => [
                             'item' => 'Programmpunkt',
                             'break' => 'Pause',
@@ -106,13 +106,13 @@ return [
                     ],
                     'speaker' => [
                         'type' => 'text',
-                        'label' => 'Personen (Programm)',
-                        'notice' => 'Referent*in, Moderation',
+                        'label' => 'Personen',
+                        'notice' => 'z. B. Referent*in',
                         'col' => 4,
                     ],
                     'place' => [
                         'type' => 'text',
-                        'label' => 'Ort / Raum (Programm)',
+                        'label' => 'Ort / Raum',
                         'col' => 4,
                     ],
                     'text' => [
@@ -123,7 +123,7 @@ return [
                     'content' => [
                         'type' => 'tinymce',
                         'profile' => 'default',
-                        'label' => 'Text mit Formatierung (Programm)',
+                        'label' => 'Text mit Formatierung (nur Programm)',
                         'col' => 12,
                     ],
                     'icon' => [
