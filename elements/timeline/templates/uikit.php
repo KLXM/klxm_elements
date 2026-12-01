@@ -27,6 +27,23 @@ $sectionLight = !empty($elementData['section_light']);
 $enableSection = !isset($elementData['enable_section']) || !empty($elementData['enable_section']);
 $enableContainer = !isset($elementData['enable_container']) || !empty($elementData['enable_container']);
 
+// Programm-Darstellungen und Einträge aus einer Tabelle
+$isProgram = in_array($style, \KLXM\Elements\Program::STYLES, true);
+$fromTable = 'table' === ($elementData['source'] ?? 'items');
+$programItems = $fromTable ? \KLXM\Elements\Program::fromTable((string) ($elementData['table'] ?? '')) : \KLXM\Elements\Program::items(is_array($items) ? $items : []);
+if ($isProgram) {
+    $fragment = new rex_fragment();
+    foreach (['items' => $programItems, 'style' => $style, 'heading' => $heading, 'tag' => $tag, 'intro' => $intro, 'cols' => (int) ($elementData['program_cols'] ?? 2), 'toggle' => !empty($elementData['program_toggle']),
+        'wrapper' => ['enable_section' => !isset($elementData['enable_section']) || !empty($elementData['enable_section']), 'enable_container' => !isset($elementData['enable_container']) || !empty($elementData['enable_container']), 'section_bg' => $sectionBg, 'section_bg_image' => $sectionBgImg, 'section_padding' => $sectionPad, 'container_width' => $container, 'section_light' => $sectionLight]] as $key => $value) {
+        $fragment->setVar($key, $value, false);
+    }
+    echo $fragment->parse('klxm_elements/program.php');
+    return;
+}
+if ($fromTable) {
+    $items = array_map(static fn (array $i): array => ['date' => \KLXM\Elements\Program::time($i['time'], $i['end']), 'title' => '' !== $i['title'] ? $i['title'] : strip_tags($i['html']), 'text' => '' !== $i['title'] ? trim(html_entity_decode(strip_tags(preg_replace('#<(br|/p|/li)\b#i', "\n$0", $i['html'])), ENT_QUOTES | ENT_HTML5, 'UTF-8')) : ''], $programItems);
+}
+
 if (!is_array($items)) {
     return;
 }
@@ -186,7 +203,6 @@ if ('h2' === $tag) {
         <?php endforeach; ?>
 
     </div>
-</div>
 <?= $wrapperClose->parse('klxm_elements/wrapper.php') ?>
 
 <style>

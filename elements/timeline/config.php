@@ -8,21 +8,21 @@
 $config = \KLXM\Elements\Config::class;
 
 return [
-    'label' => 'Timeline',
+    'label' => 'Timeline / Programm',
     'icon' => 'fa fa-stream',
-    'description' => 'Vertikale Zeitlinie für Meilensteine, Prozesse oder Ereignisse.',
-    'version' => '1.13.0',
+    'description' => 'Zeitlinie für Meilensteine oder Programm einer Veranstaltung (Liste, Zeitstrahl, Karten, Tabelle).',
+    'version' => '1.14.0',
     'category' => 'content',
     'field_groups' => [
         'content_tab' => [
             'label' => 'Inhalt',
             'icon' => 'fa-stream',
-            'fields' => ['heading', 'tag', 'intro', 'items'],
+            'fields' => ['heading', 'tag', 'intro', 'source', 'items', 'table'],
         ],
         'design_tab' => [
             'label' => 'Design',
             'icon' => 'fa-sliders',
-            'fields' => ['style', 'icon_default', 'icon_color', 'line_color'],
+            'fields' => ['style', 'program_cols', 'program_toggle', 'icon_default', 'icon_color', 'line_color'],
         ],
         'section_tab' => [
             'label' => 'Sektion',
@@ -52,7 +52,24 @@ return [
                 'type' => 'textarea',
                 'label' => 'Einleitung (optional)',
             ],
+            'source' => [
+                'type' => 'choice',
+                'label' => 'Einträge',
+                'choices' => [
+                    'items' => 'einzeln eingeben',
+                    'table' => 'aus einer Tabelle (z. B. aus Word einfügen)',
+                ],
+                'default' => 'items',
+            ],
+            'table' => [
+                'type' => 'tinymce',
+                'profile' => 'default',
+                'label' => 'Tabelle',
+                'notice' => 'Erste Spalte: Uhrzeit. Zweite Spalte: Programmpunkt, die erste Zeile wird zum Titel. Eine Zeile ohne Uhrzeit gehört zum Eintrag davor, eine Zeile über die ganze Breite wird zur Zwischenüberschrift.',
+                'visible_if' => ['source' => 'table'],
+            ],
             'items' => [
+                'visible_if' => ['source' => 'items'],
                 'type' => 'repeater',
                 'label' => 'Timeline-Einträge',
                 'add_label' => 'Eintrag hinzufügen',
@@ -60,19 +77,53 @@ return [
                 'fields' => [
                     'date' => [
                         'type' => 'text',
-                        'label' => 'Datum / Zeitraum',
-                        'notice' => 'z.B. "2024", "März 2024", "Seit 2022"',
+                        'label' => 'Datum / Zeitraum / Uhrzeit',
+                        'notice' => 'z.B. "2024", "März 2024", "09:30"',
                         'col' => 4,
+                    ],
+                    'end' => [
+                        'type' => 'text',
+                        'label' => 'bis (Programm)',
+                        'notice' => 'z. B. "10:15"',
+                        'col' => 2,
                     ],
                     'title' => [
                         'type' => 'text',
                         'label' => 'Titel / Meilenstein',
                         'required' => true,
-                        'col' => 8,
+                        'col' => 6,
+                    ],
+                    'kind' => [
+                        'type' => 'choice',
+                        'label' => 'Art (Programm)',
+                        'choices' => [
+                            'item' => 'Programmpunkt',
+                            'break' => 'Pause',
+                            'group' => 'Zwischenüberschrift, z. B. Tag 1',
+                        ],
+                        'default' => 'item',
+                        'col' => 4,
+                    ],
+                    'speaker' => [
+                        'type' => 'text',
+                        'label' => 'Personen (Programm)',
+                        'notice' => 'Referent*in, Moderation',
+                        'col' => 4,
+                    ],
+                    'place' => [
+                        'type' => 'text',
+                        'label' => 'Ort / Raum (Programm)',
+                        'col' => 4,
                     ],
                     'text' => [
                         'type' => 'textarea',
                         'label' => 'Beschreibung (optional)',
+                        'col' => 12,
+                    ],
+                    'content' => [
+                        'type' => 'tinymce',
+                        'profile' => 'default',
+                        'label' => 'Text mit Formatierung (Programm)',
                         'col' => 12,
                     ],
                     'icon' => [
@@ -102,8 +153,24 @@ return [
                     'default'    => 'Standard (Punkt + Linie)',
                     'card'       => 'Karten (uk-card-default)',
                     'alternating' => 'Alternierend (links/rechts)',
+                    'program'    => 'Programm: Liste',
+                    'program_line' => 'Programm: Zeitstrahl',
+                    'program_cards' => 'Programm: Karten',
+                    'program_table' => 'Programm: kompakte Tabelle',
                 ],
                 'default' => 'default',
+            ],
+            'program_cols' => [
+                'type' => 'choice',
+                'label' => 'Karten nebeneinander',
+                'choices' => ['1' => '1', '2' => '2', '3' => '3'],
+                'default' => '2',
+                'visible_if' => ['style' => 'program_cards'],
+            ],
+            'program_toggle' => [
+                'type' => 'checkbox',
+                'label' => 'Beschreibungen aufklappbar',
+                'notice' => 'Nur in den Programm-Darstellungen: zeigt zuerst Uhrzeit, Titel und Personen.',
             ],
             'icon_default' => [
                 'type' => 'choice',
