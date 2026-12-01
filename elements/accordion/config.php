@@ -130,6 +130,7 @@ return [
                 'primary' => 'Primary',
                 'secondary' => 'Secondary',
                 'muted' => 'Muted',
+                'none' => 'Ohne (kein Rahmen, kein Hintergrund)',
             ],
             'default' => 'default',
         ],

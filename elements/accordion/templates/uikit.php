@@ -215,7 +215,7 @@ $renderIcon = function($icon) {
 
 <?php else: ?>
     <!-- ACCORDION -->
-    <div class="accordion-element<?= $titleMuted ? ' accordion-element--muted' : '' ?><?= 'compact' === ($elementData['accordion_density'] ?? '') ? ' accordion-element--compact' : '' ?>"<?= '' !== $gapAfter ? ' style="--klxm-accordion-gap-after: ' . $gapAfter . '"' : '' ?> uk-scrollspy="cls: uk-animation-fade">
+    <div class="accordion-element<?= $titleMuted ? ' accordion-element--muted' : '' ?><?= 'compact' === ($elementData['accordion_density'] ?? '') ? ' accordion-element--compact' : '' ?>"<?= '' !== $gapAfter ? ' style="--klxm-accordion-gap-after: ' . $gapAfter . '"' : '' ?><?= 'compact' === ($elementData['accordion_density'] ?? '') ? '' : ' uk-scrollspy="cls: uk-animation-fade"' ?>>
         <?php if ($toggleAll): ?>
             <div class="accordion-element__toolbar uk-flex uk-flex-right uk-margin-small-bottom">
                 <button type="button" class="uk-button uk-button-link uk-button-small accordion-element__toggle-all" data-klxm-accordion-toggle="<?= $uniqueId ?>" aria-controls="<?= $uniqueId ?>" aria-expanded="false" data-label-open="Alle aufklappen" data-label-close="Alle zuklappen">
