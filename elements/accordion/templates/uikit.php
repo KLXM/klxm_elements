@@ -109,6 +109,23 @@ $wrapperClose->setVar('enable_container', $enableContainer, false);
 $wrapperClose->setVar('section_bg_image', $sectionBgImage, false);
 $wrapperClose->setVar('container_width', $containerWidth, false);
 
+// Downloads, Bilder und Videos eines Eintrags (leer, wenn nichts ausgewählt ist)
+$renderAttachments = static function (array $item): string {
+    $list = static fn (mixed $value): array => class_exists(\FriendsOfREDAXO\Builder\Fields\BeMediaListField::class) ? \FriendsOfREDAXO\Builder\Fields\BeMediaListField::files($value ?? '') : [];
+    $downloads = $list($item['downloads'] ?? '');
+    $media = $list($item['media'] ?? '');
+    if (!$downloads && !$media) {
+        return '';
+    }
+    $fragment = new rex_fragment();
+    $fragment->setVar('downloads', $downloads, false);
+    $fragment->setVar('media', $media, false);
+    $fragment->setVar('title', (string) ($item['title'] ?? ''), false);
+    return $fragment->parse('ycb_elements/attachments.php');
+};
+// Anker eines Eintrags: nur Zeichen, die in einer ID gültig sind
+$itemAnchor = static fn (array $item): string => (string) preg_replace('/[^A-Za-z0-9_-]/', '', (string) ($item['anchor'] ?? ''));
+
 // Icon Rendering Helper
 $renderIcon = function($icon) {
     if (empty($icon)) {
@@ -151,7 +168,7 @@ $renderIcon = function($icon) {
                                  alt="<?= rex_escape($resolvedImageAlt) ?>" 
                                  class="uk-margin-bottom" loading="lazy">
                         <?php endif; ?>
-                        <?= $item['content'] ?? '' ?>
+                        <?= $item['content'] ?? '' ?><?= $renderAttachments($item) ?>
                     </div>
                 </li>
             <?php endforeach; ?>
@@ -187,7 +204,7 @@ $renderIcon = function($icon) {
                                          alt="<?= rex_escape($resolvedImageAlt) ?>" 
                                          class="uk-margin-bottom" loading="lazy">
                                 <?php endif; ?>
-                                <?= $item['content'] ?? '' ?>
+                                <?= $item['content'] ?? '' ?><?= $renderAttachments($item) ?>
                             </div>
                         </li>
                     <?php endforeach; ?>
@@ -198,7 +215,7 @@ $renderIcon = function($icon) {
 
 <?php else: ?>
     <!-- ACCORDION -->
-    <div class="accordion-element<?= $titleMuted ? ' accordion-element--muted' : '' ?>"<?= '' !== $gapAfter ? ' style="--klxm-accordion-gap-after: ' . $gapAfter . '"' : '' ?> uk-scrollspy="cls: uk-animation-fade">
+    <div class="accordion-element<?= $titleMuted ? ' accordion-element--muted' : '' ?><?= 'compact' === ($elementData['accordion_density'] ?? '') ? ' accordion-element--compact' : '' ?>"<?= '' !== $gapAfter ? ' style="--klxm-accordion-gap-after: ' . $gapAfter . '"' : '' ?> uk-scrollspy="cls: uk-animation-fade">
         <?php if ($toggleAll): ?>
             <div class="accordion-element__toolbar uk-flex uk-flex-right uk-margin-small-bottom">
                 <button type="button" class="uk-button uk-button-link uk-button-small accordion-element__toggle-all" data-klxm-accordion-toggle="<?= $uniqueId ?>" aria-controls="<?= $uniqueId ?>" aria-expanded="false" data-label-open="Alle aufklappen" data-label-close="Alle zuklappen">
@@ -223,7 +240,7 @@ $renderIcon = function($icon) {
                         <?= $renderIcon($item['icon'] ?? '') ?>
                         <?= rex_escape($title) ?>
                     </a>
-                    <div class="uk-accordion-content">
+                    <div<?= '' !== $itemAnchor($item) ? ' id="' . $itemAnchor($item) . '"' : '' ?> class="uk-accordion-content">
                       <div class="accordion-element__body">
                         <?php if (!empty($item['image'])): ?>
                             <?php $resolvedImageAlt = \FriendsOfREDAXO\Builder\MediaAltResolver::resolve((string) $item['image'], '', (string) $title); ?>
@@ -232,7 +249,7 @@ $renderIcon = function($icon) {
                                  alt="<?= rex_escape($resolvedImageAlt) ?>" 
                                  class="uk-margin-bottom" loading="lazy">
                         <?php endif; ?>
-                        <?= $content ?>
+                        <?= $content ?><?= $renderAttachments($item) ?>
                         <?php if ($closeButton): ?>
                             <div class="accordion-element__close">
                                 <button type="button" class="uk-button uk-button-link uk-button-small" data-klxm-accordion-close>
@@ -274,6 +291,16 @@ $renderIcon = function($icon) {
     }
     .accordion-element .uk-accordion-title {
         scroll-margin-top: 6rem;
+    }
+    .accordion-element--compact {
+        --klxm-accordion-title-py: 15px;
+        --klxm-accordion-title-px: 15px;
+        --klxm-accordion-content-pb: 0;
+        --klxm-accordion-gap-after: 20px;
+        margin-top: 20px;
+    }
+    .accordion-element--compact .accordion-element__body {
+        padding: 20px 0 0;
     }
     .accordion-element__close {
         margin-top: 1rem;

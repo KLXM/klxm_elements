@@ -74,6 +74,15 @@ return [
             ],
             'default' => 'default',
         ],
+        'accordion_density' => [
+            'type' => 'choice',
+            'label' => 'Innenabstand',
+            'choices' => [
+                'default' => 'Standard',
+                'compact' => 'Kompakt',
+            ],
+            'default' => 'default',
+        ],
         'accordion_animation' => [
             'type' => 'choice',
             'label' => 'Animation',
@@ -148,6 +157,20 @@ return [
                     'type' => 'media',
                     'label' => 'Bild (optional)',
                     'notice' => 'Optionales Bild im Content-Bereich',
+                ],
+                'downloads' => [
+                    'type' => 'be_media_list',
+                    'label' => 'Downloads (optional)',
+                    'notice' => 'Titel und Dateigröße kommen aus dem Medienpool.',
+                ],
+                'media' => [
+                    'type' => 'be_media_list',
+                    'label' => 'Bilder und Videos (optional)',
+                ],
+                'anchor' => [
+                    'type' => 'text',
+                    'label' => 'Anker (optional)',
+                    'notice' => 'Sprungziel für Links, z. B. „termine“ für #termine',
                 ],
                 'disabled' => [
                     'type' => 'checkbox',
