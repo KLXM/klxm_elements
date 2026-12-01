@@ -98,6 +98,14 @@ if ($hasThemeProvider || \FriendsOfREDAXO\Builder\Config\ThemeProviderBridge::ge
     }
 }
 
+// Hintergründe des Projekts (Extension Point wie in Config::getBackgroundChoices())
+foreach (['backgrounds' => 'backgroundChoices', 'background_colors' => 'backgroundColors'] as $_optionType => $_target) {
+    $_options = \rex_extension::registerPoint(new \rex_extension_point('BUILDER_FRAMEWORK_OPTIONS', $$_target, ['framework' => 'uikit', 'option_type' => $_optionType]));
+    if (is_array($_options)) {
+        $$_target = $_options;
+    }
+}
+
 // Layout-Optionen für Selectpicker
 $layoutChoices = [
     'media-top' => $_ci('cards_choice_media_top', 'Medium oben'),
@@ -305,6 +313,7 @@ return [
             'type' => 'choice',
             'label' => $_ci('cards_field_section_bg', 'Sektions-Hintergrund'),
             'choices' => $backgroundChoices,
+            'choice_colors' => $backgroundColors,
             'default' => ''
         ],
         'section_bg_image' => [
