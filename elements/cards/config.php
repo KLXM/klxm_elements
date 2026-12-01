@@ -396,6 +396,7 @@ return [
             'add_label' => $_ci('cards_item_add', 'Karte hinzufügen'),
             'item_label' => $_ci('cards_item_label', 'Karte'),
             'item_title' => 'title',
+            'hide_label' => true,
 
             // Register je Karte (Builder ab 1.8.0). Ältere Versionen nutzen die Modals darunter.
             'field_groups' => [
