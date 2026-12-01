@@ -2,30 +2,30 @@
 
 Das Element **Cards** erzeugt ein flexibles Karten-Grid mit Bild/Video, Text, Badge, Link und optionalen Animationen.
 
-## 1. Allgemeine Block-Einstellungen
+## 1. Register „Darstellung“, „Abschnitt“ und „Animation“
 
-Diese Einstellungen findest du ueber den Button **Allgemeine Block-Einstellungen**.
+Gelten fuer alle Karten des Elements.
 
-### Grid
+### Darstellung: Raster
 
 - **Spalten (Desktop / Tablet / Mobile)**: Steuert, wie viele Karten pro Zeile angezeigt werden.
 - **Abstand zwischen Cards**: `collapse` (kein Abstand), `column-collapse` (kein Abstand links/rechts), `small`, `medium`, `large`.
 - **Gleiche Hoehe fuer alle Cards**: Sinnvoll bei unterschiedlich langen Texten.
 
-### Karten-Stil
+### Darstellung: Karten
 
 - **Karten-Farbe**: Globaler Stil fuer alle Cards.
-- **Card Padding**: `small`, `default`, `large`.
+- **Innenabstand der Karten**: `small`, `default`, `large`.
 - **Schatten**: Globaler Schattenstil.
 
-### Sektion
+### Abschnitt
 
 - **Sektions-Hintergrund**: Hintergrundfarbe fuer den gesamten Block.
 - **Sektions-Hintergrund (Bild/Video)**: Optionales Hintergrundmedium fuer den Block.
 - **Sektions-Padding**: Vertikale/innere Abstaende fuer den gesamten Abschnitt.
 - **Container-Breite**: Begrenzte oder volle Breite.
 
-### Animationen (UIkit)
+### Animation (UIkit)
 
 - **Animationen aktivieren**: Schaltet Animationen global ein.
 - **ScrollSpy aktivieren**: Animation startet erst beim Scrollen in den Viewport.
@@ -35,24 +35,17 @@ Diese Einstellungen findest du ueber den Button **Allgemeine Block-Einstellungen
 
 ## 2. Cards bearbeiten
 
-Im Repeater **Cards** legst du einzelne Karten an.
+Im Register **Karten** legst du die Karten an. Jede Karte laesst sich auf- und zuklappen, verschieben und loeschen. Ihre Felder liegen in Registern.
 
-### Direkt sichtbare Felder pro Card
+### Inhalt
 
-- **Layout**: `media-top`, `media-bottom`, `media-left`, `media-right`, `media-overlay`.
-- **Karten-Farbe**: Optionaler Override gegenueber der globalen **Karten-Farbe**.
-- **Hinweis bei leerem Wert**: *Geerbt (Globale Einstellung)*.
-- **Animation**: Card-spezifische Animation.
-- **Bild oder Video**: Medium aus dem Medienpool.
 - **Titel / Untertitel / Text**: Hauptinhalt der Karte.
 
-## 3. Modal: Medieneinstellungen
+## 3. Bild / Video
 
-Oeffne **Medieneinstellungen** pro Karte, um Details fuer Bild/Video zu steuern:
-
+- **Bild oder Video**: Medium aus dem Medienpool.
 - **Alt-Text** und **Dekoratives Bild**
 - **Bildunterschrift**
-- **Medien-Breite** (bei links/rechts Layout)
 - **Seitenverhaeltnis**
 - **Lightbox**
 - **Cover-Modus**
@@ -60,18 +53,7 @@ Oeffne **Medieneinstellungen** pro Karte, um Details fuer Bild/Video zu steuern:
 
 Hinweis: Bei aktivierter kompletter Card-Verlinkung sollte das Bild in der Regel als dekorativ markiert sein.
 
-## 4. Modal: Layout-Einstellungen
-
-Hier steuerst du card-spezifische Layoutdetails:
-
-- **Breite Mobil / Tablet / Desktop**
-- **Badge** + **Badge-Farbe**
-- **Vertikale Ausrichtung** bei horizontalen Layouts
-- **Schatten (ueberschreiben)**
-
-Wichtig: Das Modal wird im Repeater direkt nach dem Feld **Layout** angeboten.
-
-## 5. Modal: Verlinkung
+## 4. Link
 
 Fuer jede Card kannst du einen Link konfigurieren:
 
@@ -82,13 +64,20 @@ Fuer jede Card kannst du einen Link konfigurieren:
 - **Button-Ausrichtung**
 - **Gesamte Card verlinken**
 
-Wichtig: Das Modal wird im Repeater direkt nach dem Feld **Karten-Farbe** angeboten.
+## 5. Gestaltung
 
-## 6. Optionales Modal: Extras
+- **Layout**: Medium oben, unten, links, rechts oder als Overlay.
+- **Karten-Farbe**: leer = Farbe aus **Darstellung**.
+- **Breite des Mediums** und **Vertikale Ausrichtung** (nur bei Medium links/rechts)
+- **Breite Mobil / Tablet / Desktop**
+- **Badge** + **Badge-Farbe**
+- **Schatten (ueberschreiben)**
+- **Animation** dieser Karte
 
-Wenn in deiner Installation Zusatzfelder ueber `CardsRepeaterExtra` bereitgestellt werden, erscheint zusaetzlich ein Modal **Extras** pro Karte.
+## 6. Extras (optional)
 
-- Dieses Modal ist optional und nur sichtbar, wenn Extra-Felder konfiguriert sind.
+Wenn in deiner Installation Zusatzfelder ueber `CardsRepeaterExtra` bereitgestellt werden, erscheint zusaetzlich ein Register **Extras** pro Karte.
+
 - Typische Inhalte sind projektspezifische Zusatzoptionen.
 
 Empfehlung:

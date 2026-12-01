@@ -184,42 +184,39 @@ return [
     'label' => $_ci('cards_element_label', 'Layout-Baukasten'),
     'icon' => 'fa fa-th-large',
     'description' => $_ci('cards_element_description', 'Karten-Grid mit flexiblen Layouts und Media-Optionen'),
-    'version' => '1.14.0',
+    'version' => '1.15.0',
     'category' => 'content',
     
-    // Settings Modal für Grid/Section-Einstellungen mit Fieldsets
-    'settings_modal' => [
-        'label' => $_ci('cards_settings_modal_label', 'Allgemeine Block-Einstellungen'),
-        'icon' => 'fa-cog',
-        'fieldsets' => [
-            'grid' => [
-                'label' => $_ci('cards_settings_grid_label', 'Grid-Einstellungen'),
-                'icon' => 'fa-th',
-                'fields' => ['columns', 'columns_tablet', 'columns_mobile', 'gap', 'match_height'],
-            ],
-            'card_style' => [
-                'label' => $_ci('cards_settings_card_style_label', 'Karten-Darstellung'),
-                'icon' => 'fa-paint-brush',
-                'fields' => ['card_style', 'card_size', 'card_shadow', 'hidpi_enabled'],
-            ],
-            'section' => [
-                'label' => $_ci('cards_settings_section_label', 'Sektion'),
-                'icon' => 'fa-window-maximize',
-                'fields' => ['section_bg', 'section_bg_image', 'section_padding', 'container_width'],
-            ],
-            'animations' => [
-                'label' => $_ci('cards_settings_animations_label', 'Animationen'),
-                'icon' => 'fa-magic',
-                'fields' => ['animations_enabled', 'animations_scrollspy', 'animations_delay', 'animations_repeat', 'animations_cascading'],
-            ],
+    // Aufbau wie im Formular: erst die Karten, dann Darstellung, Abschnitt und Animation
+    'field_groups' => [
+        'cards' => [
+            'label' => $_ci('cards_tab_cards', 'Karten'),
+            'icon' => 'fa-th-large',
+            'fields' => ['items'],
+        ],
+        'display' => [
+            'label' => $_ci('cards_tab_display', 'Darstellung'),
+            'icon' => 'fa-paint-brush',
+            'fields' => ['columns', 'columns_tablet', 'columns_mobile', 'gap', 'card_size', 'card_style', 'card_shadow', 'match_height', 'hidpi_enabled'],
+        ],
+        'section' => [
+            'label' => $_ci('cards_tab_section', 'Abschnitt'),
+            'icon' => 'fa-window-maximize',
+            'fields' => ['section_bg', 'section_bg_image', 'section_padding', 'container_width'],
+        ],
+        'animations' => [
+            'label' => $_ci('cards_tab_animations', 'Animation'),
+            'icon' => 'fa-magic',
+            'fields' => ['animations_enabled', 'animations_scrollspy', 'animations_delay', 'animations_repeat', 'animations_cascading'],
         ],
     ],
-    
+
     'fields' => [
         // =============================================================================
         // GRID EINSTELLUNGEN
         // =============================================================================
         'columns' => [
+            'col' => 4,
             'type' => 'choice',
             'label' => $_ci('cards_field_columns', 'Spalten (Desktop)'),
             'choices' => [
@@ -233,6 +230,7 @@ return [
             'default' => '3'
         ],
         'columns_tablet' => [
+            'col' => 4,
             'type' => 'choice',
             'label' => $_ci('cards_field_columns_tablet', 'Spalten (Tablet)'),
             'choices' => [
@@ -244,6 +242,7 @@ return [
             'default' => '2'
         ],
         'columns_mobile' => [
+            'col' => 4,
             'type' => 'choice',
             'label' => $_ci('cards_field_columns_mobile', 'Spalten (Mobile)'),
             'choices' => [
@@ -253,6 +252,7 @@ return [
             'default' => '1'
         ],
         'gap' => [
+            'col' => 6,
             'type' => 'choice',
             'label' => $_ci('cards_field_gap', 'Abstand zwischen Cards'),
             'choices' => [
@@ -273,6 +273,7 @@ return [
         // GLOBALE CARD EINSTELLUNGEN
         // =============================================================================
         'card_style' => [
+            'col' => 6,
             'type' => 'choice',
             'label' => 'Karten-Farbe',
             'choices' => $cardStyleChoices,
@@ -282,8 +283,9 @@ return [
         ],
 
         'card_size' => [
+            'col' => 6,
             'type' => 'choice',
-            'label' => 'Card Padding',
+            'label' => 'Innenabstand der Karten',
             'choices' => [
                 'small' => 'Klein',
                 'default' => 'Standard',
@@ -292,6 +294,7 @@ return [
             'default' => 'small'
         ],
         'card_shadow' => [
+            'col' => 6,
             'type' => 'choice',
             'label' => 'Schatten',
             'choices' => array_merge(['' => 'Standard (mit Schatten)'], $shadowChoices),
@@ -322,6 +325,7 @@ return [
             'notice' => $_ci('cards_field_section_bg_image_notice', 'Hintergrundbild oder -video (MP4, WebM). Video wird automatisch mit Autoplay und Loop abgespielt.')
         ],
         'section_padding' => [
+            'col' => 6,
             'type' => 'choice',
             'label' => $_ci('cards_field_section_padding', 'Sektions-Padding'),
             'choices' => [
@@ -334,6 +338,7 @@ return [
             'default' => ''
         ],
         'container_width' => [
+            'col' => 6,
             'type' => 'choice',
             'label' => $_ci('cards_field_container_width', 'Container-Breite'),
             'choices' => [
@@ -357,22 +362,26 @@ return [
             'notice' => $_ci('cards_field_animations_enabled_notice', 'Aktiviert ScrollSpy-Animationen beim Scrollen (nur UIkit)')
         ],
         'animations_scrollspy' => [
+            'visible_if' => ['animations_enabled' => [true, 1, '1']],
             'type' => 'checkbox',
             'label' => $_ci('cards_field_animations_scrollspy', 'ScrollSpy aktivieren'),
             'notice' => $_ci('cards_field_animations_scrollspy_notice', 'Animationen starten wenn Cards in den Viewport kommen (statt sofort). Gilt für alle Cards.')
         ],
         'animations_delay' => [
+            'visible_if' => ['animations_enabled' => [true, 1, '1']],
             'type' => 'text',
             'label' => $_ci('cards_field_animations_delay', 'Animationsverzögerung (ms)'),
             'notice' => $_ci('cards_field_animations_delay_notice', 'Verzögerung zwischen Card-Animationen. Standardwert: 100'),
             'default' => '100'
         ],
         'animations_repeat' => [
+            'visible_if' => ['animations_enabled' => [true, 1, '1']],
             'type' => 'checkbox',
             'label' => 'Animationen wiederholen',
             'notice' => 'Wenn aktiviert, werden Animationen jedes Mal wiederholt wenn die Cards sichtbar werden'
         ],
         'animations_cascading' => [
+            'visible_if' => ['animations_enabled' => [true, 1, '1']],
             'type' => 'checkbox',
             'label' => 'Kaskadierende Verzögerung',
             'notice' => 'Wenn aktiviert, wird die Verzögerung für jede Card addiert (1. Card: 100ms, 2. Card: 200ms, etc.)'
@@ -383,7 +392,41 @@ return [
         // =============================================================================
         'items' => [
             'type' => 'repeater',
-            'label' => $_ci('cards_items_label', 'Cards'),
+            'label' => $_ci('cards_items_label', 'Karten'),
+            'add_label' => $_ci('cards_item_add', 'Karte hinzufügen'),
+            'item_label' => $_ci('cards_item_label', 'Karte'),
+            'item_title' => 'title',
+
+            // Register je Karte (Builder ab 1.8.0). Ältere Versionen nutzen die Modals darunter.
+            'field_groups' => [
+                'content' => [
+                    'label' => $_ci('cards_tab_content', 'Inhalt'),
+                    'icon' => 'fa-align-left',
+                    'fields' => ['title', 'subtitle', 'text'],
+                ],
+                'media' => [
+                    'label' => $_ci('cards_tab_media', 'Bild / Video'),
+                    'icon' => 'fa-picture-o',
+                    'fields' => ['image', 'image_alt', 'image_decorative', 'image_title', 'media_ratio', 'media_ratio_mobile', 'media_cover', 'media_lightbox', 'video_display', 'video_controls'],
+                ],
+                'link' => [
+                    'label' => $_ci('cards_tab_link', 'Link'),
+                    'icon' => 'fa-link',
+                    'fields' => ['link_type', 'link_url', 'link_internal', 'link_text', 'link_button_style', 'link_button_align', 'link_card'],
+                ],
+                'design' => [
+                    'label' => $_ci('cards_tab_design', 'Gestaltung'),
+                    'icon' => 'fa-paint-brush',
+                    'fields' => ['layout', 'card_style_override', 'media_width', 'media_vertical_align', 'card_width_mobile', 'card_width_tablet', 'card_width', 'badge', 'badge_color', 'card_shadow_override', 'animation'],
+                ],
+                ...(!empty($extra) ? [
+                    'extras' => [
+                        'label' => $_ci('cards_extras_modal_label', 'Extras'),
+                        'icon' => 'fa-star',
+                        'fields' => array_keys($extra),
+                    ],
+                ] : []),
+            ],
             
             // Modal für Medieneinstellungen (wird nach image-Feld angezeigt)
             'media_modal' => [
@@ -437,7 +480,7 @@ return [
                     'choice_icons' => $layoutIcons,
                     'selectpicker' => true,
                     'default' => 'media-top',
-                    'col' => 4,
+                    'col' => 6,
                 ],
                 'card_style_override' => [
                     'type' => 'choice',
@@ -445,9 +488,9 @@ return [
                     'choices' => array_merge(['' => $_ci('cards_choice_inherited', 'Geerbt (Globale Einstellung)')], $cardStyleChoices),
                     'choice_colors' => array_merge(['' => ['color' => 'transparent', 'label' => $_ci('cards_choice_inherited_short', 'Geerbt')]], $cardStyleColors),
                     'selectpicker' => true,
-                    'notice' => $_ci('cards_field_card_style_override_notice', 'Leer = Farbe aus den Block-Einstellungen übernehmen. Auswahl = individuelle Farbe für diese Karte.'),
+                    'notice' => $_ci('cards_field_card_style_override_notice', 'Leer = Farbe aus „Darstellung“'),
                     'default' => '',
-                    'col' => 4,
+                    'col' => 6,
                 ],
                 'animation' => [
                     'type' => 'choice',
@@ -463,7 +506,6 @@ return [
                         'uk-animation-slide-right-small' => $_ci('cards_choice_slide_right', 'Slide von rechts'),
                     ],
                     'default' => '',
-                    'col' => 4,
                 ],
                 
                 // Zeile 2: Individuelle Breite (Mobil / Tablet / Desktop) → jetzt im Layout-Modal
@@ -514,8 +556,10 @@ return [
                     'notice' => 'Optional'
                 ],
                 'media_width' => [
+                    'col' => 6,
+                    'visible_if' => ['layout' => ['media-left', 'media-right']],
                     'type' => 'choice',
-                    'label' => 'Medien-Breite (bei links/rechts)',
+                    'label' => 'Breite des Mediums',
                     'choices' => [
                         '1-4@m' => '25% (Schmal)',
                         '1-3@m' => '33% (Standard)',
@@ -525,6 +569,7 @@ return [
                     'default' => '1-3@m'
                 ],
                 'media_ratio' => [
+                    'col' => 6,
                     'type' => 'choice',
                     'label' => 'Seitenverhältnis',
                     'choices' => [
@@ -537,8 +582,9 @@ return [
                     'default' => '16-9'
                 ],
                 'media_ratio_mobile' => [
+                    'col' => 6,
                     'type' => 'choice',
-                    'label' => 'Seitenverhältnis mobil (optional, Art Direction)',
+                    'label' => 'Seitenverhältnis mobil',
                     'choices' => [
                         '' => 'Wie Desktop',
                         '16-9' => '16:9',
@@ -562,6 +608,7 @@ return [
                 
                 // Video-spezifische Optionen
                 'video_display' => [
+                    'col' => 6,
                     'type' => 'choice',
                     'label' => 'Video-Darstellung',
                     'selectpicker' => false,
@@ -573,6 +620,7 @@ return [
                     'notice' => 'Bei Lightbox wird immer ein Standbild mit Button gezeigt'
                 ],
                 'video_controls' => [
+                    'col' => 6,
                     'type' => 'choice',
                     'label' => 'Video-Steuerung',
                     'selectpicker' => false,
@@ -605,11 +653,13 @@ return [
                 
                 // Erweiterte Optionen (im Modal)
                 'badge' => [
+                    'col' => 6,
                     'type' => 'text',
                     'label' => 'Badge',
                     'notice' => 'z.B. "NEU", "SALE"'
                 ],
                 'badge_color' => [
+                    'col' => 6,
                     'type' => 'choice',
                     'label' => 'Badge Farbe',
                     'choices' => [
@@ -621,8 +671,10 @@ return [
                     'default' => 'primary'
                 ],
                 'media_vertical_align' => [
+                    'col' => 6,
+                    'visible_if' => ['layout' => ['media-left', 'media-right']],
                     'type' => 'choice',
-                    'label' => 'Vertikale Ausrichtung (Horizontal-Layout)',
+                    'label' => 'Vertikale Ausrichtung',
                     'choices' => [
                         '' => 'Oben',
                         'middle' => 'Mittig',
@@ -630,8 +682,7 @@ return [
                     ],
                     'choice_icons' => $vAlignIcons,
                     'selectpicker' => true,
-                    'default' => '',
-                    'notice' => 'Greift nur bei Layouts mit Bild links oder rechts'
+                    'default' => ''
                 ],
                 
                 // Card-spezifische Überschreibungen (jetzt im Modal)

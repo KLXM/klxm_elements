@@ -2,9 +2,9 @@
 
 The **Cards** element creates a flexible card grid with image/video, text, badge, link and optional animations.
 
-## 1. Global Block Settings
+## 1. Tabs “Display”, “Section” and “Animation”
 
-You can find these settings via the **Global Block Settings** button.
+They apply to all cards of the element.
 
 ### Grid
 
@@ -35,24 +35,17 @@ You can find these settings via the **Global Block Settings** button.
 
 ## 2. Editing Cards
 
-In the **Cards** repeater you create individual cards.
+Create the cards in the **Cards** tab. Each card can be collapsed, moved and removed. Its fields are organised in tabs.
 
-### Fields visible directly per card
+### Content
 
-- **Layout**: `media-top`, `media-bottom`, `media-left`, `media-right`, `media-overlay`.
-- **Card Color**: Optional override compared to the global **Card Color**.
-- **Hint for empty value**: *Inherited (Global setting)*.
-- **Animation**: Card-specific animation.
-- **Image or Video**: Media file from the media pool.
 - **Title / Subtitle / Text**: Main card content.
 
-## 3. Modal: Media Settings
+## 3. Image / video
 
-Open **Media Settings** per card to configure image/video details:
-
+- **Image or Video**: Media file from the media pool.
 - **Alt Text** and **Decorative Image**
 - **Caption**
-- **Media Width** (for left/right layout)
 - **Aspect Ratio**
 - **Lightbox**
 - **Cover Mode**
@@ -60,18 +53,7 @@ Open **Media Settings** per card to configure image/video details:
 
 Note: If full-card linking is enabled, the image should usually be marked as decorative.
 
-## 4. Modal: Layout Settings
-
-Configure card-specific layout details here:
-
-- **Width Mobile / Tablet / Desktop**
-- **Badge** + **Badge Color**
-- **Vertical Alignment** for horizontal layouts
-- **Shadow (override)**
-
-Important: In the repeater, this modal appears directly after the **Layout** field.
-
-## 5. Modal: Linking
+## 4. Link
 
 You can configure a link for each card:
 
@@ -82,13 +64,20 @@ You can configure a link for each card:
 - **Button Alignment**
 - **Link entire card**
 
-Important: In the repeater, this modal appears directly after the **Card Color** field.
+## 5. Design
 
-## 6. Optional Modal: Extras
+- **Layout**: media top, bottom, left, right or overlay.
+- **Card Color**: empty = colour from **Display**.
+- **Media width** and **Vertical Alignment** (only for media left/right)
+- **Width Mobile / Tablet / Desktop**
+- **Badge** + **Badge Color**
+- **Shadow (override)**
+- **Animation** of this card
 
-If additional fields are provided in your installation via `CardsRepeaterExtra`, an extra **Extras** modal is shown per card.
+## 6. Extras (optional)
 
-- This modal is optional and only visible when extra fields are configured.
+If additional fields are provided in your installation via `CardsRepeaterExtra`, an extra **Extras** tab is shown per card.
+
 - Typical content: project-specific additional options.
 
 Recommendation:
