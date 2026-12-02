@@ -11,7 +11,7 @@ return [
     'label' => 'Accordion / Tabs',
     'icon' => 'fa fa-list',
     'description' => 'Aufklappbare Inhaltsbereiche oder Tabs mit erweiterten Optionen',
-    'version' => '1.14.0',
+    'version' => '1.15.0',
     'category' => 'content',
     'repeater' => true,
     'settings_modal' => [
@@ -139,7 +139,7 @@ return [
         'items' => [
             'type' => 'repeater',
             'label' => 'Elemente',
-            'fields' => [
+            'fields' => array_merge([
                 'title' => [
                     'type' => 'text',
                     'label' => 'Titel',
@@ -164,6 +164,10 @@ return [
                     'label' => 'Downloads (optional)',
                     'notice' => 'Titel und Dateigröße kommen aus dem Medienpool.',
                 ],
+            ],
+            // Downloads zusätzlich aus einer Sammlung (MediaPlace)
+            $config::getCollectionAttachmentFields(),
+            [
                 'media' => [
                     'type' => 'be_media_list',
                     'label' => 'Bilder und Videos (optional)',
@@ -178,7 +182,7 @@ return [
                     'label' => 'Deaktiviert',
                     'notice' => 'Element wird ausgegraut dargestellt',
                 ],
-            ],
+            ]),
         ],
         ],
         

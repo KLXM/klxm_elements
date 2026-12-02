@@ -42,7 +42,7 @@ if ($hasThemeBuilder) {
 return [
     'label' => 'Downloads',
     'description' => 'Download-Liste oder Kacheln für Dateien',
-    'version' => '1.13.0',
+    'version' => '1.14.0',
     'icon' => 'fa-download',
     'category' => 'media',
     
@@ -123,10 +123,17 @@ return [
                 'default' => false
             ],
             
+        ],
+
+        // Quelle (einzeln oder Sammlung) und Sortierung
+        $config::getMediaSourceFields('Dateien', 'Alle Dateien der Sammlung. Kommt in MediaPlace etwas dazu oder weg, ändert sich die Liste sofort mit. Titel stammen aus MediaPlace.'),
+
+        [
             // Items Repeater
             'items' => [
                 'type' => 'repeater',
                 'label' => 'Downloads',
+                'visible_if' => in_array('source', $config::getMediaSourceFieldNames(), true) ? ['source' => 'items'] : [],
                 'add_label' => 'Download hinzufügen',
                 'view' => 'list',
                 

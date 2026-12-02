@@ -145,7 +145,7 @@ class Config
      *
      * @return array<string, array<string, mixed>>
      */
-    public static function getMediaSourceFields(): array
+    public static function getMediaSourceFields(string $label = 'Bilder', string $notice = 'Alle Bilder und Videos der Sammlung. Kommt in MediaPlace etwas dazu oder weg, ändert sich die Galerie sofort mit. ALT-Texte und Titel stammen aus MediaPlace.'): array
     {
         if (!self::hasMediaCollections()) {
             return [];
@@ -154,7 +154,7 @@ class Config
         if (\FriendsOfRedaxo\Mediaplace\MediaCollection::isAvailable()) {
             $fields['source'] = [
                 'type' => 'choice',
-                'label' => 'Bilder',
+                'label' => $label,
                 'choices' => ['items' => 'einzeln auswählen', 'collection' => 'Sammlung aus MediaPlace'],
                 'default' => 'items',
                 'col' => 6,
@@ -173,7 +173,7 @@ class Config
                 'label' => 'Sammlung',
                 'choices' => \FriendsOfRedaxo\Mediaplace\MediaCollection::choices(),
                 'default' => '',
-                'notice' => 'Alle Bilder und Videos der Sammlung. Kommt in MediaPlace etwas dazu oder weg, ändert sich die Galerie sofort mit. ALT-Texte und Titel stammen aus MediaPlace.',
+                'notice' => $notice,
                 'visible_if' => ['source' => 'collection'],
             ];
         }
@@ -185,6 +185,50 @@ class Config
     public static function getMediaSourceFieldNames(): array
     {
         return array_keys(self::getMediaSourceFields());
+    }
+
+    /**
+     * Felder für Downloads eines Eintrags aus einer Sammlung (z. B. im Akkordeon), zusätzlich zur Einzelauswahl.
+     * Ohne MediaPlace-Sammlungen leer.
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    public static function getCollectionAttachmentFields(string $prefix = 'downloads'): array
+    {
+        if (!self::hasMediaCollections() || !\FriendsOfRedaxo\Mediaplace\MediaCollection::isAvailable()) {
+            return [];
+        }
+
+        return [
+            $prefix . '_collection' => [
+                'type' => 'choice',
+                'label' => 'Downloads aus einer Sammlung (optional)',
+                'choices' => \FriendsOfRedaxo\Mediaplace\MediaCollection::choices('keine'),
+                'default' => '',
+                'notice' => 'Alle Dateien der Sammlung, nach den einzeln gewählten. Kommt in MediaPlace etwas dazu oder weg, ändert sich die Liste sofort mit.',
+            ],
+            $prefix . '_sort' => [
+                'type' => 'choice',
+                'label' => 'Sortierung der Sammlung',
+                'choices' => \FriendsOfRedaxo\Mediaplace\MediaCollection::sortChoices('nach Titel'),
+                'default' => '',
+            ],
+        ];
+    }
+
+    /**
+     * Dateien einer Sammlung für einen Eintrag (Felder aus getCollectionAttachmentFields()), leer ohne Sammlung.
+     *
+     * @return list<string>
+     */
+    public static function collectionFiles(array $item, string $prefix = 'downloads', array $types = []): array
+    {
+        $id = (int) ($item[$prefix . '_collection'] ?? 0);
+        if ($id < 1 || !self::hasMediaCollections()) {
+            return [];
+        }
+
+        return \FriendsOfRedaxo\Mediaplace\MediaCollection::files($id, (string) ($item[$prefix . '_sort'] ?? ''), $types);
     }
 
     /**
