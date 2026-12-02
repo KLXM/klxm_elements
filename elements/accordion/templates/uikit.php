@@ -112,7 +112,8 @@ $wrapperClose->setVar('container_width', $containerWidth, false);
 // Downloads, Bilder und Videos eines Eintrags (leer, wenn nichts ausgewählt ist)
 $renderAttachments = static function (array $item): string {
     $list = static fn (mixed $value): array => class_exists(\FriendsOfREDAXO\Builder\Fields\BeMediaListField::class) ? \FriendsOfREDAXO\Builder\Fields\BeMediaListField::files($value ?? '') : [];
-    $downloads = $list($item['downloads'] ?? '');
+    // einzeln gewählte Downloads, danach die Dateien einer Sammlung aus MediaPlace (ohne doppelte)
+    $downloads = array_values(array_unique(array_merge($list($item['downloads'] ?? ''), \KLXM\Elements\Config::collectionFiles($item))));
     $media = $list($item['media'] ?? '');
     if (!$downloads && !$media) {
         return '';

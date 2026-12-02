@@ -35,6 +35,16 @@ $sectionLight = !empty($elementData['section_light']);
 $enableSection = !isset($elementData['enable_section']) || !empty($elementData['enable_section']);
 $enableContainer = !isset($elementData['enable_container']) || !empty($elementData['enable_container']);
 
+// Sammlung aus MediaPlace und Sortierung; Dateien aus einer Sammlung bekommen ihren Titel aus MediaPlace
+$fromCollection = 'collection' === ($elementData['source'] ?? '');
+$items = \KLXM\Elements\Config::resolveMediaItems($elementData, $items, 'file', []);
+if ($fromCollection) {
+    $items = array_map(static function (array $item): array {
+        $media = rex_media::get((string) $item['file']);
+        return $item + ['title' => $media && '' !== trim((string) $media->getTitle()) ? (string) $media->getTitle() : (string) $item['file']];
+    }, $items);
+}
+
 // Keine Items? Nichts ausgeben
 if (empty($items)) {
     return;
