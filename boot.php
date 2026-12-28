@@ -2,38 +2,36 @@
 
 use KLXM\Elements\AddonSettings;
 
-$builderAddonKey = '';
-if (rex_addon::exists('builder') && rex_addon::get('builder')->isAvailable()) {
-    $builderAddonKey = 'builder';
-} elseif (rex_addon::get('builder')->isAvailable()) {
-    $builderAddonKey = 'builder';
-}
-
-if ($builderAddonKey === '') {
+if (!rex_addon::get('builder')->isAvailable() || !class_exists(\FriendsOfREDAXO\Builder\Element\Catalog::class)) {
     return;
 }
 
-require_once rex_path::addon($builderAddonKey, 'lib/config/ThemeProviderBridge.php');
+require_once rex_path::addon('builder', 'lib/config/ThemeProviderBridge.php');
 
-$registerForNames = static function (string $legacyName, callable $callable): void {
-    $names = [$legacyName];
-    if (str_starts_with($legacyName, 'BUILDER_')) {
-        $names[] = 'BUILDER_' . substr($legacyName, strlen('BUILDER_'));
-    }
-
-    foreach (array_values(array_unique($names)) as $name) {
-        rex_extension::register($name, $callable, rex_extension::EARLY);
-    }
-};
-
- $registerForNames(
-    'BUILDER_ELEMENT_PATHS',
-    static function (rex_extension_point $ep): array {
-        $paths = (array) $ep->getSubject();
-        $paths['klxm_elements'] = rex_path::addon('klxm_elements', 'elements/');
-        return $paths;
-    }
+// Elements as classes (builder 2); templates, lang files and CSS stay in elements/<key>/
+\FriendsOfREDAXO\Builder\Element\Catalog::register(
+    \KLXM\Elements\Element\Accordion::class,
+    \KLXM\Elements\Element\Cards::class,
+    \KLXM\Elements\Element\ContactPicker::class,
+    \KLXM\Elements\Element\Countdown::class,
+    \KLXM\Elements\Element\Doform2026::class,
+    \KLXM\Elements\Element\Downloads::class,
+    \KLXM\Elements\Element\FeatureGrid::class,
+    \KLXM\Elements\Element\Gallery::class,
+    \KLXM\Elements\Element\Headline::class,
+    \KLXM\Elements\Element\HeroBanner::class,
+    \KLXM\Elements\Element\MediaText::class,
+    \KLXM\Elements\Element\MovingTiles::class,
+    \KLXM\Elements\Element\Slideshow::class,
+    \KLXM\Elements\Element\StarterCallout::class,
+    \KLXM\Elements\Element\StarterGallery::class,
+    \KLXM\Elements\Element\Testimonial::class,
+    \KLXM\Elements\Element\Timeline::class,
 );
+
+$registerForNames = static function (string $name, callable $callable): void {
+    rex_extension::register($name, $callable, rex_extension::EARLY);
+};
 
  $registerForNames(
     'BUILDER_ELEMENT_MODE',
