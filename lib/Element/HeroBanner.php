@@ -16,6 +16,7 @@ final class HeroBanner extends KlxmElement
         $config = \KLXM\Elements\Config::class;
 
         return [
+            'in_columns' => false,
             'label' => 'Hero Banner',
             'icon' => 'fa fa-picture-o',
             'description' => 'Großes Bild oder Video mit Überschrift, Text und Buttons – ideal als Seitenanfang.',
