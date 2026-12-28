@@ -10,7 +10,34 @@ Theme-bezogene Optionen für UIkit-Elemente werden über Extension Points des Th
 
 - **Core-Elemente** und **Starter-Elemente** liegen im Haupt-Addon `builder`.
 - **Projekt-Elemente** liegen in externen Addons wie `klxm_elements`.
-- Die **Modul-Erstellung bleibt zentral** im Haupt-Addon auf `index.php?page=builder/modules`.
+- Die **Modul-Erstellung bleibt zentral** im Haupt-Addon auf `index.php?page=builder/modules` (ein Buildermodul für alle Elemente, ab Builder 2.0 keine Einzelmodule mehr).
+- Ab Builder 2.0 sind die Elemente **PHP-Klassen** in `lib/Element/` mit `#[AsElement(...)]`; `boot.php` registriert sie mit `Catalog::register()`. Templates und Sprachdateien bleiben in `elements/<key>/`.
+- In Spalten von **fluid_columns** (Buildermodul in der Spalte) geben die Elemente über `klxm_elements/wrapper.php` keinen eigenen Abschnitt und Container aus. `hero_banner` steht dort nicht zur Auswahl (`'in_columns' => false`).
+
+## Element anlegen (ab Builder 2.0)
+
+```php
+namespace KLXM\Elements\Element;
+
+use FriendsOfREDAXO\Builder\Element\AsElement;
+
+#[AsElement('mein_element', 'Mein Element', icon: 'fa fa-star', category: 'content', addon: 'klxm_elements')]
+final class MeinElement extends KlxmElement
+{
+    protected static function definition(): ?array
+    {
+        return [
+            'fields' => [
+                'title' => ['type' => 'text', 'label' => 'Titel'],
+            ],
+        ];
+    }
+}
+```
+
+Danach die Klasse in `boot.php` bei `Catalog::register(...)` ergänzen und das Template unter
+`elements/mein_element/templates/uikit.php` anlegen. Gibt `definition()` `null` zurück, wird das Element nicht
+angeboten (z. B. wenn eine Voraussetzung fehlt).
 
 ## 🎨 Projekt-Elemente (im `klxm_elements`-Addon, UIkit-only)
 
