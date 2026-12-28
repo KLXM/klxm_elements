@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/KLXM/klxm_elements/assets/banner.png" alt="klxm_elements – fertige Elemente für den Builder">
+</p>
+
 # KLXM Elements
 
 Projekt-Elemente für den YForm Content Builder (UIkit-only).
@@ -5,6 +9,12 @@ Projekt-Elemente für den YForm Content Builder (UIkit-only).
 Dieses Addon ergänzt den Haupt-Builder um **Projekt-Elemente** (externe, produktive Bausteine).
 
 Theme-bezogene Optionen für UIkit-Elemente werden über Extension Points des Theme-Providers bezogen; das Addon selbst hält keine direkte Theme-Builder-Logik vor.
+
+> **Benötigt Builder 2.** Für Builder 1.x den Stand vor der Umstellung auf Builder 2 verwenden.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/KLXM/klxm_elements/assets/elemente.png" alt="Auswahl „Element hinzufügen“ im Builder mit den Elementen Accordion/Tabs, Countdown, Diagramm, ECharts, Feature-Raster, Inhaltsverzeichnis, Layout-Baukasten, Partner/Logos, Testimonials, Timeline, Überschrift, Veranstaltungsliste, Tabelle und YForm-Liste" width="560">
+</p>
 
 ## 🧩 Rolle im Gesamtsystem
 
