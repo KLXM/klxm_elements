@@ -7,7 +7,7 @@ use FriendsOfREDAXO\Builder\Element\AsElement;
 /**
  * Accordion / Tabs Element - Erweiterte Konfiguration
  */
-#[AsElement('accordion', 'Accordion / Tabs', icon: 'fa fa-list', category: 'content', description: 'Aufklappbare Inhaltsbereiche oder Tabs mit erweiterten Optionen', version: '1.15.0', addon: 'klxm_elements')]
+#[AsElement('accordion', 'Accordion / Tabs', icon: 'fa fa-list', category: 'content', description: 'Aufklappbare Inhaltsbereiche oder Tabs mit erweiterten Optionen', version: '1.16.0', addon: 'klxm_elements')]
 final class Accordion extends KlxmElement
 {
     protected static function definition(): ?array
@@ -20,13 +20,35 @@ final class Accordion extends KlxmElement
             'label' => 'Accordion / Tabs',
             'icon' => 'fa fa-list',
             'description' => 'Aufklappbare Inhaltsbereiche oder Tabs mit erweiterten Optionen',
-            'version' => '1.15.0',
+            'version' => '1.16.0',
             'category' => 'content',
             'repeater' => true,
-            'settings_modal' => [
-                'label' => 'Layout-Einstellungen',
-                'icon' => 'fa-cog',
-                'fields' => $config::getSettingsModalFields(['style'])
+            // Register statt eines langen Formulars; die Sektion-Felder stehen im eigenen Register
+            'field_groups' => [
+                'items_tab' => [
+                    'label' => 'Einträge',
+                    'icon' => 'fa-list',
+                    'fields' => ['items'],
+                ],
+                'behaviour_tab' => [
+                    'label' => 'Verhalten',
+                    'icon' => 'fa-sliders',
+                    'fields' => [
+                        'display_type',
+                        'accordion_mode', 'first_open', 'accordion_toggle_all', 'accordion_close_button', 'accordion_animation',
+                        'tab_alignment',
+                    ],
+                ],
+                'design_tab' => [
+                    'label' => 'Gestaltung',
+                    'icon' => 'fa-paint-brush',
+                    'fields' => ['style', 'tab_style', 'accordion_title_muted', 'accordion_density', 'accordion_gap_after'],
+                ],
+                'section_tab' => [
+                    'label' => 'Sektion',
+                    'icon' => 'fa-columns',
+                    'fields' => $config::getOptionalSectionFieldNames(),
+                ],
             ],
             'fields' => array_merge(
                 // Element-spezifische Felder
@@ -45,6 +67,7 @@ final class Accordion extends KlxmElement
 
                 // Accordion Options
                 'accordion_mode' => [
+                    'visible_if' => ['display_type' => 'accordion'],
                     'type' => 'choice',
                     'label' => 'Verhalten beim Öffnen',
                     'choices' => [
@@ -55,24 +78,28 @@ final class Accordion extends KlxmElement
                     'notice' => 'Bisherige Einstellung „Mehrere öffnen“ entspricht „Jedes bleibt offen“.',
                 ],
                 'accordion_toggle_all' => [
+                    'visible_if' => ['display_type' => 'accordion'],
                     'type' => 'checkbox',
                     'label' => 'Knopf „Alle aufklappen“',
                     'notice' => 'Zeigt über dem Akkordeon „Alle aufklappen / Alle zuklappen“ (ab zwei Einträgen). Damit bleiben geöffnete Einträge offen, bis sie geschlossen werden.',
                     'default' => true,
                 ],
                 'accordion_close_button' => [
+                    'visible_if' => ['display_type' => 'accordion'],
                     'type' => 'checkbox',
                     'label' => 'Knopf „Zuklappen“ am Ende',
                     'notice' => 'Zeigt am Ende jedes geöffneten Eintrags „Zuklappen“ – praktisch bei langen Inhalten.',
                     'default' => true,
                 ],
                 'accordion_title_muted' => [
+                    'visible_if' => ['display_type' => 'accordion'],
                     'type' => 'checkbox',
                     'label' => 'Titelbalken hinterlegt (muted)',
                     'notice' => 'Gibt den Titelzeilen die dezente Hintergrundfarbe (uk-background-muted).',
                     'default' => false,
                 ],
                 'accordion_gap_after' => [
+                    'visible_if' => ['display_type' => 'accordion'],
                     'type' => 'choice',
                     'label' => 'Abstand danach',
                     'choices' => [
@@ -84,6 +111,7 @@ final class Accordion extends KlxmElement
                     'default' => 'default',
                 ],
                 'accordion_density' => [
+                    'visible_if' => ['display_type' => 'accordion'],
                     'type' => 'choice',
                     'label' => 'Innenabstand',
                     'choices' => [
@@ -93,6 +121,7 @@ final class Accordion extends KlxmElement
                     'default' => 'default',
                 ],
                 'accordion_animation' => [
+                    'visible_if' => ['display_type' => 'accordion'],
                     'type' => 'choice',
                     'label' => 'Animation',
                     'choices' => [
@@ -102,6 +131,7 @@ final class Accordion extends KlxmElement
                     'default' => 'true',
                 ],
                 'first_open' => [
+                    'visible_if' => ['display_type' => 'accordion'],
                     'type' => 'checkbox',
                     'label' => 'Erstes Element geöffnet',
                     'default' => true,
@@ -109,6 +139,7 @@ final class Accordion extends KlxmElement
 
                 // Tab Options
                 'tab_style' => [
+                    'visible_if' => ['display_type' => ['tabs', 'tabs-left']],
                     'type' => 'choice',
                     'label' => 'Tab-Stil',
                     'choices' => [
@@ -119,6 +150,7 @@ final class Accordion extends KlxmElement
                     'default' => 'default',
                 ],
                 'tab_alignment' => [
+                    'visible_if' => ['display_type' => ['tabs', 'tabs-left']],
                     'type' => 'choice',
                     'label' => 'Tab-Ausrichtung',
                     'choices' => [
@@ -147,7 +179,28 @@ final class Accordion extends KlxmElement
                 // Items
                 'items' => [
                     'type' => 'repeater',
-                    'label' => 'Elemente',
+                    'label' => 'Einträge',
+                    'add_label' => 'Eintrag hinzufügen',
+                    'item_label' => 'Eintrag',
+                    'item_title' => 'title',
+                    'hide_label' => true,
+                    'field_groups' => [
+                        'content' => [
+                            'label' => 'Inhalt',
+                            'icon' => 'fa-align-left',
+                            'fields' => ['title', 'icon', 'content'],
+                        ],
+                        'media' => [
+                            'label' => 'Medien & Downloads',
+                            'icon' => 'fa-picture-o',
+                            'fields' => array_merge(['image', 'media', 'downloads'], array_keys($config::getCollectionAttachmentFields())),
+                        ],
+                        'options' => [
+                            'label' => 'Optionen',
+                            'icon' => 'fa-cog',
+                            'fields' => ['anchor', 'disabled'],
+                        ],
+                    ],
                     'fields' => array_merge([
                         'title' => [
                             'type' => 'text',
