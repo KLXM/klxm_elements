@@ -3,6 +3,11 @@
 $mode = (string) $this->getVar('mode', 'open');
 $enableSection = (bool) $this->getVar('enable_section', true);
 $enableContainer = (bool) $this->getVar('enable_container', true);
+// in a column of fluid_columns (builder module) the column module renders the grid: no own section/container
+if (class_exists(\FriendsOfREDAXO\Builder\Content\RenderContext::class) && \FriendsOfREDAXO\Builder\Content\RenderContext::inColumn()) {
+    $enableSection = false;
+    $enableContainer = false;
+}
 $containerWidth = trim((string) $this->getVar('container_width', 'uk-container'));
 
 if ('close' === $mode) {
